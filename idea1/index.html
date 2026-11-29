@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>わたしのWillノート｜キャリアの小さな道しるべ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24352f;
+      --muted: #687770;
+      --green: #28634f;
+      --green-dark: #1e4d3d;
+      --mint: #e8f1eb;
+      --paper: #ffffff;
+      --line: #dce5df;
+      --warm: #f7f4ec;
+      --gold: #d5a84d;
+      --shadow: 0 14px 40px rgba(35, 58, 47, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7f3;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7;
+    }
+    button, input, textarea { font: inherit; }
+    .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 64px; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px; color:var(--muted); font-size:.82rem; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:700; color:var(--green-dark); letter-spacing:.04em; }
+    .brand-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:10px; background:var(--green); color:white; font-size:1rem; }
+    .privacy { border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:#fff; white-space:nowrap; }
+    .hero { padding:34px 30px 30px; border-radius:24px; background:linear-gradient(135deg,#e7f0e9 0%,#f5f2e8 100%); margin-bottom:22px; position:relative; overflow:hidden; }
+    .eyebrow { color:var(--green); font-size:.78rem; font-weight:800; letter-spacing:.12em; margin:0 0 10px; }
+    h1 { margin:0; font-size:clamp(1.75rem,5vw,2.5rem); line-height:1.3; letter-spacing:.02em; }
+    .hero p { max-width:540px; margin:14px 0 0; color:#53665c; }
+    .hero-note { margin-top:18px; display:inline-flex; align-items:center; gap:8px; color:var(--green-dark); font-size:.88rem; font-weight:650; }
+    .spark { color:#b8862f; font-size:1.1rem; }
+    .progress-wrap { display:flex; align-items:center; gap:12px; margin:0 2px 18px; }
+    .progress-track { height:6px; flex:1; border-radius:99px; background:#e2e9e3; overflow:hidden; }
+    .progress-fill { width:0; height:100%; background:var(--green); transition:width .2s ease; }
+    .progress-label { color:var(--muted); font-size:.78rem; white-space:nowrap; }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:25px 26px; margin-bottom:16px; box-shadow:var(--shadow); }
+    .q-head { display:flex; align-items:flex-start; gap:13px; margin-bottom:17px; }
+    .q-num { display:grid; place-items:center; flex:0 0 34px; height:34px; border-radius:11px; background:var(--mint); color:var(--green); font-weight:800; }
+    h2 { margin:0; font-size:1.12rem; line-height:1.5; }
+    .hint { margin:3px 0 0; color:var(--muted); font-size:.86rem; }
+    .choices { display:flex; flex-wrap:wrap; gap:9px; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; width:1px; height:1px; }
+    .choice label { display:block; border:1px solid var(--line); border-radius:999px; padding:8px 14px; color:#4e5f56; background:#fff; cursor:pointer; transition:.15s ease; font-size:.92rem; }
+    .choice input:checked + label { background:var(--mint); border-color:#7eaa91; color:var(--green-dark); font-weight:700; box-shadow:inset 0 0 0 1px #7eaa91; }
+    .choice input:focus-visible + label { outline:3px solid #c3d9ca; outline-offset:2px; }
+    textarea { width:100%; min-height:92px; resize:vertical; border:1px solid var(--line); border-radius:13px; padding:12px 14px; color:var(--ink); background:#fcfdfb; }
+    textarea:focus, input:focus-visible { outline:3px solid #c3d9ca; outline-offset:2px; }
+    textarea::placeholder { color:#9aa69f; }
+    .range-line { display:flex; align-items:center; gap:14px; }
+    input[type="range"] { flex:1; accent-color:var(--green); cursor:pointer; }
+    .range-value { min-width:78px; text-align:center; padding:5px 9px; border-radius:10px; background:var(--mint); color:var(--green-dark); font-size:.86rem; font-weight:700; }
+    .range-ends { display:flex; justify-content:space-between; color:var(--muted); font-size:.76rem; margin-top:3px; }
+    .actions { display:flex; gap:10px; align-items:center; margin-top:22px; }
+    .primary { border:0; border-radius:999px; padding:13px 24px; background:var(--green); color:white; font-weight:750; cursor:pointer; box-shadow:0 6px 14px rgba(40,99,79,.18); transition:background .15s,transform .15s; }
+    .primary:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .secondary { border:1px solid var(--line); border-radius:999px; padding:11px 18px; background:#fff; color:var(--muted); cursor:pointer; }
+    .error { color:#a13d32; font-size:.88rem; margin:10px 0 0; min-height:1.4em; }
+    .result { display:none; }
+    .result.show { display:block; animation:rise .35s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .result-head { padding:25px 26px; border-radius:20px; background:var(--green-dark); color:#fff; margin-bottom:15px; }
+    .result-head .eyebrow { color:#c7dfcf; }
+    .result-head h2 { font-size:1.45rem; }
+    .result-head p { margin:8px 0 0; color:#e0ebe4; font-size:.92rem; }
+    .result-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:21px 23px; margin-bottom:12px; }
+    .result-card h3 { margin:0 0 9px; font-size:.95rem; color:var(--green); }
+    .result-card p { margin:0; }
+    .result-card .big { font-size:1.12rem; font-weight:750; line-height:1.6; }
+    .step-card { background:var(--warm); border-color:#eee5cf; }
+    .step-kicker { color:#98732f !important; }
+    .step-number { display:inline-grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#ead9b4; color:#75551e; font-weight:800; margin-right:7px; font-size:.82rem; }
+    .result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .foot { text-align:center; color:var(--muted); font-size:.78rem; margin-top:25px; }
+    .smallprint { color:var(--muted); font-size:.78rem; margin:12px 2px 0; }
+    @media (max-width:560px) {
+      .page { width:min(100% - 22px, 760px); padding:18px 0 40px; }
+      .hero { padding:26px 21px 23px; border-radius:19px; }
+      .panel { padding:20px 17px; border-radius:17px; }
+      .result-head { padding:22px 19px; }
+      .result-card { padding:18px; }
+      .topline { margin-bottom:15px; }
+      .actions { flex-direction:column; align-items:stretch; }
+      .actions button, .result-actions button { width:100%; }
+      .choice label { padding:8px 12px; font-size:.88rem; }
+    }
+    @media print {
+      body { background:#fff; }
+      .topline, .hero, #questions, .result-actions, .foot { display:none !important; }
+      .page { width:100%; padding:0; }
+      .result { display:block !important; }
+      .result-head, .result-card { break-inside:avoid; box-shadow:none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">W</span> わたしのWillノート</div>
+      <span class="privacy">🔒 回答は保存・送信されません</span>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">A SMALL CAREER COMPASS</p>
+      <h1>これからの自分に、<br>小さな道しるべを。</h1>
+      <p>キャリアに正解はありません。今の気持ちを少し整理して、「自分が大切にしたいこと」と「明日からできる一歩」を見つけてみませんか。</p>
+      <div class="hero-note"><span class="spark">✳</span> 目安時間：約3分 ／ 直感で選んで大丈夫</div>
+    </header>
+
+    <section id="questions" aria-label="キャリアについての質問">
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressbar"><div class="progress-fill" id="progress"></div></div>
+        <span class="progress-label" id="progressText">回答 0 / 4</span>
+      </div>
+
+      <section class="panel">
+        <div class="q-head"><span class="q-num">01</span><div><h2>今の仕事やキャリアについて、どんな気持ちですか？</h2><p class="hint">いちばん近いものを選んでください。</p></div></div>
+        <div class="choices" id="moodChoices">
+          <span class="choice"><input type="radio" name="mood" id="m1" value="少し立ち止まって、これからを考えたい"><label for="m1">少し立ち止まりたい</label></span>
+          <span class="choice"><input type="radio" name="mood" id="m2" value="新しいことに挑戦してみたい"><label for="m2">新しいことに挑戦したい</label></span>
+          <span class="choice"><input type="radio" name="mood" id="m3" value="今の仕事をもっと深めたい"><label for="m3">今の仕事を深めたい</label></span>
+          <span class="choice"><input type="radio" name="mood" id="m4" value="自分の強みや可能性を知りたい"><label for="m4">自分の強みを知りたい</label></span>
+          <span class="choice"><input type="radio" name="mood" id="m5" value="まだ、うまく言葉にできない"><label for="m5">まだ言葉にできない</label></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="q-head"><span class="q-num">02</span><div><h2>仕事をするうえで、今の自分が大切にしたいことは？</h2><p class="hint">複数選べます。迷ったら、気になるものを選んでみましょう。</p></div></div>
+        <div class="choices" id="valuesChoices">
+          <span class="choice"><input type="checkbox" id="v1" name="values" value="人や社会の役に立つこと"><label for="v1">人や社会の役に立つ</label></span>
+          <span class="choice"><input type="checkbox" id="v2" name="values" value="新しいことを生み出すこと"><label for="v2">新しいことを生み出す</label></span>
+          <span class="choice"><input type="checkbox" id="v3" name="values" value="学び、成長し続けること"><label for="v3">学び、成長し続ける</label></span>
+          <span class="choice"><input type="checkbox" id="v4" name="values" value="人とのつながりや協力"><label for="v4">人とのつながり・協力</label></span>
+          <span class="choice"><input type="checkbox" id="v5" name="values" value="自分らしく、納得して働くこと"><label for="v5">自分らしく働く</label></span>
+          <span class="choice"><input type="checkbox" id="v6" name="values" value="専門性や強みを発揮すること"><label for="v6">専門性・強みを発揮する</label></span>
+          <span class="choice"><input type="checkbox" id="v7" name="values" value="安心して力を発揮できること"><label for="v7">安心して力を発揮する</label></span>
+          <span class="choice"><input type="checkbox" id="v8" name="values" value="暮らしとのバランスを大切にすること"><label for="v8">暮らしとのバランス</label></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="q-head"><span class="q-num">03</span><div><h2>これから、少しやってみたいことはありますか？</h2><p class="hint">「できるかどうか」より「やってみたい」で選んでください。</p></div></div>
+        <div class="choices" id="tryChoices">
+          <span class="choice"><input type="radio" name="try" id="t1" value="新しい業務や役割に手を挙げる"><label for="t1">新しい業務・役割に挑戦</label></span>
+          <span class="choice"><input type="radio" name="try" id="t2" value="興味のある分野を学び始める"><label for="t2">興味のある分野を学ぶ</label></span>
+          <span class="choice"><input type="radio" name="try" id="t3" value="得意なことを周囲に共有する"><label for="t3">得意なことを周囲に共有</label></span>
+          <span class="choice"><input type="radio" name="try" id="t4" value="社内の別の仕事や人を知る"><label for="t4">別の仕事・人を知る</label></span>
+          <span class="choice"><input type="radio" name="try" id="t5" value="上司や同僚にキャリアについて話す"><label for="t5">誰かにキャリアを話す</label></span>
+          <span class="choice"><input type="radio" name="try" id="t6" value="今の仕事の進め方を少し変える"><label for="t6">今の仕事を少し変える</label></span>
+          <span class="choice"><input type="radio" name="try" id="t7" value="まだ決まっていないので、情報を集める"><label for="t7">まず情報を集める</label></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="q-head"><span class="q-num">04</span><div><h2>今、どのくらいの一歩なら踏み出せそうですか？</h2><p class="hint">今の自分の感覚に近いところに動かしてください。</p></div></div>
+        <div class="range-line">
+          <input type="range" id="readiness" min="1" max="5" value="3" step="1" aria-label="一歩を踏み出す準備度">
+          <output class="range-value" id="readinessValue" for="readiness">少しなら</output>
+        </div>
+        <div class="range-ends"><span>まずは考えるだけ</span><span>すぐに動けそう</span></div>
+        <p class="hint" style="margin-top:15px">もし思い浮かべば、今の気持ちや気になることを自由に書いてみましょう（任意）。</p>
+        <textarea id="memo" maxlength="240" placeholder="例：人の成長に関わる仕事が気になる。まずは社内の事例を知りたい。"></textarea>
+      </section>
+
+      <div class="actions">
+        <button class="primary" type="button" id="makeResult">わたしのWillノートをつくる →</button>
+        <button class="secondary" type="button" id="resetForm">最初からやり直す</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <p class="smallprint">※このページは自己理解のための簡易ツールです。診断や評価を行うものではありません。入力内容はこのブラウザ内でのみ処理され、外部へ送信されません。</p>
+    </section>
+
+    <section class="result" id="result" aria-live="polite" aria-label="あなたのWillノート">
+      <div class="result-head">
+        <p class="eyebrow">YOUR WILL NOTE</p>
+        <h2 id="resultTitle">今のあなたの、小さな道しるべ</h2>
+        <p id="resultIntro"></p>
+      </div>
+      <div class="result-card">
+        <h3>01｜あなたが大切にしたいこと</h3>
+        <p class="big" id="resultValues"></p>
+      </div>
+      <div class="result-card">
+        <h3>02｜やってみたいこと</h3>
+        <p class="big" id="resultTry"></p>
+      </div>
+      <div class="result-card step-card">
+        <h3 class="step-kicker">03｜明日からの小さな一歩</h3>
+        <p class="big" id="resultStep"></p>
+        <p id="resultStepDetail" style="margin-top:8px;color:#6f6858;font-size:.9rem"></p>
+      </div>
+      <div class="result-card" id="memoCard" hidden>
+        <h3>今のあなたの言葉</h3>
+        <p id="resultMemo"></p>
+      </div>
+      <div class="result-actions">
+        <button class="primary" type="button" id="printResult">このノートを印刷する</button>
+        <button class="secondary" type="button" id="editAnswers">回答を見直す</button>
+      </div>
+      <p class="smallprint">この結果は、今のあなたの気持ちを言葉にしたものです。時間がたてば変わっても大丈夫。何度でも書き直せます。</p>
+    </section>
+
+    <footer class="foot">わたしのWillノート · 自分のペースで、ひとつずつ。</footer>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const readiness = $('readiness');
+      const readinessLabels = ['まだ難しい','少し不安がある','少しなら','できそう','すぐに動けそう'];
+      const updateReadiness = () => { $('readinessValue').textContent = readinessLabels[Number(readiness.value)-1]; };
+      readiness.addEventListener('input', updateReadiness);
+
+      const countAnswered = () => {
+        let count = 0;
+        if (document.querySelector('input[name="mood"]:checked')) count++;
+        if (document.querySelectorAll('input[name="values"]:checked').length) count++;
+        if (document.querySelector('input[name="try"]:checked')) count++;
+        if (readiness.value) count++;
+        $('progress').style.width = (count / 4 * 100) + '%';
+        $('progressText').textContent = '回答 ' + count + ' / 4';
+        $('progressbar').setAttribute('aria-valuenow', String(count));
+      };
+      document.querySelectorAll('#questions input').forEach(el => el.addEventListener('change', countAnswered));
+
+      const makeStep = (tryValue, level) => {
+        const steps = {
+          '新しい業務や役割に手を挙げる': ['興味のある業務をひとつ書き出し、関わっている人に話を聞いてみる','まずは「どんな経験ができそうか」を知るだけでも十分です。'],
+          '興味のある分野を学び始める': ['気になるテーマの記事や本を15分だけ読んでみる','学びたいことをひとつに絞ると、最初の一歩が軽くなります。'],
+          '得意なことを周囲に共有する': ['最近うまくできた仕事をひとつ思い出し、工夫した点をメモする','自分の強みは、日々の小さな工夫の中に隠れていることがあります。'],
+          '社内の別の仕事や人を知る': ['気になる部署や仕事をひとつ選び、社内の人に仕事内容を聞いてみる','異なる仕事を知ることで、自分の可能性が広がるかもしれません。'],
+          '上司や同僚にキャリアについて話す': ['信頼できる人に「最近、こんなことが気になっている」と一言伝えてみる','結論を出す必要はありません。話してみること自体が一歩です。'],
+          '今の仕事の進め方を少し変える': ['いつもの仕事で、ひとつだけ試しにやり方を変えてみる','小さく試して、合うかどうかを確かめてみましょう。'],
+          'まだ決まっていないので、情報を集める': ['最近「少し気になる」と感じた仕事やテーマを3つメモする','決めるのはその後で大丈夫。関心の芽を見つけるところから始めましょう。']
+        };
+        const item = steps[tryValue] || ['今の気持ちを一言だけメモしてみる','まだ決まっていなくても大丈夫。気づいたことを残すことが次につながります。'];
+        if (level <= 2) return ['今日は「気になること」をひとつメモする', '行動に移さなくても大丈夫。まずは自分の気持ちに気づくことを一歩にしましょう。'];
+        if (level === 3) return item;
+        return [item[0] + '。できたら、次に試したいこともひとつ考える', item[1]];
+      };
+
+      $('makeResult').addEventListener('click', () => {
+        const mood = document.querySelector('input[name="mood"]:checked');
+        const values = [...document.querySelectorAll('input[name="values"]:checked')].map(el => el.value);
+        const tryValue = document.querySelector('input[name="try"]:checked');
+        if (!mood || values.length === 0 || !tryValue) {
+          $('error').textContent = '質問01〜03に回答してください。複数選択の質問02も、ひとつ以上選んでください。';
+          const firstMissing = !mood ? $('moodChoices') : values.length === 0 ? $('valuesChoices') : $('tryChoices');
+          firstMissing.scrollIntoView({behavior:'smooth', block:'center'});
+          return;
+        }
+        $('error').textContent = '';
+        const level = Number(readiness.value);
+        const step = makeStep(tryValue.value, level);
+        $('resultTitle').textContent = level <= 2 ? 'まずは、自分の気持ちを大切に。' : level === 3 ? '小さな一歩から、始めてみよう。' : 'その気持ちを、小さな行動につなげよう。';
+        $('resultIntro').textContent = '今のあなたは「' + mood.value + '」と感じています。これは、これからを考えるための大切な出発点です。';
+        $('resultValues').textContent = values.join(' ／ ');
+        $('resultTry').textContent = tryValue.value + '。';
+        $('resultStep').textContent = step[0];
+        $('resultStepDetail').textContent = step[1];
+        const memo = $('memo').value.trim();
+        $('memoCard').hidden = !memo;
+        $('resultMemo').textContent = memo;
+        $('questions').style.display = 'none';
+        $('result').classList.add('show');
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+
+      $('resetForm').addEventListener('click', () => {
+        document.querySelectorAll('#questions input[type="radio"], #questions input[type="checkbox"]').forEach(el => { el.checked = false; });
+        readiness.value = 3;
+        $('memo').value = '';
+        $('error').textContent = '';
+        updateReadiness();
+        countAnswered();
+        $('result').classList.remove('show');
+        $('questions').style.display = 'block';
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+      $('editAnswers').addEventListener('click', () => {
+        $('result').classList.remove('show');
+        $('questions').style.display = 'block';
+        $('questions').scrollIntoView({behavior:'smooth'});
+      });
+      $('printResult').addEventListener('click', () => window.print());
+      updateReadiness();
+      countAnswered();
+    })();
+  </script>
+</body>
+</html>
