@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d35">
+<title>宴会仕込みナビ｜仕込み量・発注締切</title>
+<style>
+:root{--ink:#20332e;--muted:#718078;--green:#1e5949;--green2:#e9f2ed;--cream:#f7f7f2;--line:#e4e9e3;--orange:#bd6b35;--shadow:0 12px 32px rgba(25,55,43,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#173d35,#286653);color:white;padding:26px 20px 32px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.topline{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.12em;color:#c9ded4;font-weight:700}
+.logo{width:30px;height:30px;border:1px solid #8fb6a5;border-radius:9px;display:grid;place-items:center;font-size:17px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.25;margin:14px 0 8px;letter-spacing:.02em}
+header p{margin:0;color:#d9e8e0;font-size:14px}
+main{padding:24px 0 54px}.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+.panel h2{font-size:17px;margin:0 0 17px;display:flex;align-items:center;gap:9px}
+.step{background:var(--green2);color:var(--green);width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.field{margin:0 0 19px}.field:last-child{margin-bottom:0}.field label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
+.hint{font-size:11px;color:var(--muted);font-weight:400}
+input[type=date],select{width:100%;height:45px;border:1px solid #dce4dd;border-radius:10px;background:#fff;padding:0 12px;color:var(--ink);font:inherit;font-size:14px}
+select:focus,input:focus{outline:3px solid #d8ebe1;border-color:#6d9c87}
+.rangehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.bigvalue{font-size:24px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
+.rangeends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.course-note{background:#f5f8f5;border-radius:10px;padding:10px 12px;font-size:12px;color:#5e7066;margin-top:9px}
+.buffer-value{color:var(--green);font-weight:800}
+.actions{display:flex;gap:9px;margin-top:20px}
+button{border:0;border-radius:10px;padding:12px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
+button:active{transform:scale(.98)}.primary{background:var(--green);color:white;flex:1}.secondary{background:#f0f3ef;color:#53645a}
+.results{display:grid;gap:17px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.stat strong{font-size:19px;color:var(--green);font-variant-numeric:tabular-nums}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.sectionhead h2{margin:0;font-size:17px}.sub{font-size:11px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th{text-align:left;color:#718078;font-size:11px;font-weight:700;background:#f7f9f6;padding:10px 11px}
+td{padding:12px 11px;border-bottom:1px solid #edf0ec;vertical-align:middle}
+tr:last-child td{border-bottom:0}.qty{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf4ef;color:#426b58;font-size:10px;white-space:nowrap}
+.deadline-list{display:grid;gap:10px}
+.deadline{display:grid;grid-template-columns:94px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px}
+.deadline .kind{font-size:12px;font-weight:800}.deadline .when{font-size:13px;font-weight:700}.deadline .rule{font-size:11px;color:var(--muted)}
+.deadline .date{font-size:12px;color:var(--orange);font-weight:800;text-align:right;white-space:nowrap}
+.notice{background:#fff8ef;border:1px solid #f2e2cf;border-radius:13px;padding:13px 15px;color:#765a3e;font-size:12px}
+footer{text-align:center;color:#87938b;font-size:11px;padding:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:18px}.summary{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px 9px}.stat strong{font-size:16px}.stat small{font-size:10px}.deadline{grid-template-columns:74px 1fr;gap:4px 9px}.deadline .date{grid-column:2;text-align:left}.sectionhead{align-items:flex-start;flex-direction:column}.wrap{padding:0 14px}header{padding:22px 0 26px}}
+@media print{body{background:white}.layout{grid-template-columns:1fr}.controls,.actions,footer{display:none!important}.panel,.stat{box-shadow:none;break-inside:avoid}header{background:#173d35!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topline"><span class="logo">膳</span> SMALL RESTAURANT TOOL</div>
+  <h1>宴会仕込みナビ</h1>
+  <p>予約内容から、仕込み量と卸への発注タイミングをすばやく確認。</p>
+</div></header>
+<main class="wrap">
+<div class="layout">
+  <section class="panel controls" aria-labelledby="input-title">
+    <h2 id="input-title"><span class="step">1</span> 宴会内容を入力</h2>
+    <div class="field">
+      <label for="eventDate">宴会の日付</label>
+      <input id="eventDate" type="date">
+    </div>
+    <div class="field">
+      <div class="rangehead"><label for="people">予約人数</label><output class="bigvalue" id="peopleValue">20名</output></div>
+      <input id="people" type="range" min="2" max="100" step="1" value="20">
+      <div class="rangeends"><span>2名</span><span>100名</span></div>
+    </div>
+    <div class="field">
+      <label for="course">コース</label>
+      <select id="course">
+        <option value="ume">梅コース｜お手軽 3,500円</option>
+        <option value="take" selected>竹コース｜定番 4,500円</option>
+        <option value="matsu">松コース｜贅沢 6,000円</option>
+      </select>
+      <div class="course-note" id="courseNote">刺身・焼き物・揚げ物を含む、定番の宴会コースです。</div>
+    </div>
+    <div class="field">
+      <div class="rangehead"><label for="buffer">仕込み予備率</label><span class="buffer-value" id="bufferValue">5%</span></div>
+      <input id="buffer" type="range" min="0" max="20" step="1" value="5">
+      <div class="rangeends"><span>0%（ぴったり）</span><span>20%（多め）</span></div>
+      <div class="hint">食材のロスや追加注文に備えた上乗せ分</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="recalc" type="button">仕込み・発注を計算</button>
+      <button class="secondary" id="reset" type="button">リセット</button>
+    </div>
+  </section>
+  <div class="results">
+    <div class="summary" aria-live="polite">
+      <div class="stat"><small>宴会予定日</small><strong id="sumDate">—</strong></div>
+      <div class="stat"><small>予約人数</small><strong id="sumPeople">20名</strong></div>
+      <div class="stat"><small>コース</small><strong id="sumCourse">竹コース</strong></div>
+    </div>
+    <section class="panel">
+      <div class="sectionhead"><h2><span class="step">2</span> 食材ごとの仕込み目安</h2><span class="sub">予備率を含む数量</span></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>食材</th><th>使用メニュー</th><th>仕込み目安</th><th>発注先</th></tr></thead>
+        <tbody id="ingredientRows"></tbody>
+      </table></div>
+    </section>
+    <section class="panel">
+      <div class="sectionhead"><h2><span class="step">3</span> 卸への発注締め切り</h2><span class="sub">宴会日から逆算</span></div>
+      <div class="deadline-list" id="deadlines"></div>
+    </section>
+    <div class="notice"><strong>ご利用上の注意</strong><br>数量・締め切りは一般的な飲食店を想定したサンプル値です。実際のレシピ、仕入先の最低ロット・定休日・配送条件に合わせて調整してください。発注期限は「この日時までに注文」の目安です。</div>
+  </div>
+</div>
+</main>
+<footer>宴会仕込みナビ · ブラウザ内で計算します。入力内容は送信されません。</footer>
+<script>
+const $ = id => document.getElementById(id);
+const courses = {
+  ume:{name:"梅コース",note:"前菜・鶏料理・揚げ物を中心にした、お手軽なコースです。",items:[
+    ["鶏もも肉","鶏の照り焼き",0.12,"kg","精肉卸","meat"],
+    ["豚肉","豚しゃぶサラダ",0.07,"kg","精肉卸","meat"],
+    ["レタス","サラダ",0.035,"kg","青果卸","produce"],
+    ["キャベツ","付け合わせ",0.04,"kg","青果卸","produce"],
+    ["米","ご飯",0.12,"kg","米穀店","dry"],
+    ["季節の野菜","前菜・付け合わせ",0.08,"kg","青果卸","produce"]
+  ]},
+  take:{name:"竹コース",note:"刺身・焼き物・揚げ物を含む、定番の宴会コースです。",items:[
+    ["まぐろ","刺身盛り合わせ",0.045,"kg","鮮魚卸","fish"],
+    ["サーモン","刺身盛り合わせ",0.045,"kg","鮮魚卸","fish"],
+    ["鶏もも肉","鶏の焼き物",0.10,"kg","精肉卸","meat"],
+    ["えび","揚げ物",2,"尾","鮮魚卸","fish"],
+    ["レタス","サラダ",0.035,"kg","青果卸","produce"],
+    ["米","ご飯",0.13,"kg","米穀店","dry"],
+    ["季節の野菜","前菜・付け合わせ",0.09,"kg","青果卸","produce"]
+  ]},
+  matsu:{name:"松コース",note:"刺身を充実させ、牛肉料理も楽しめる贅沢なコースです。",items:[
+    ["まぐろ","上刺身盛り合わせ",0.06,"kg","鮮魚卸","fish"],
+    ["鯛","上刺身盛り合わせ",0.05,"kg","鮮魚卸","fish"],
+    ["サーモン","上刺身盛り合わせ",0.05,"kg","鮮魚卸","fish"],
+    ["牛肉","牛ステーキ",0.16,"kg","精肉卸","meat"],
+    ["えび","揚げ物",3,"尾","鮮魚卸","fish"],
+    ["レタス","サラダ",0.04,"kg","青果卸","produce"],
+    ["米","ご飯",0.14,"kg","米穀店","dry"],
+    ["季節の野菜","前菜・付け合わせ",0.11,"kg","青果卸","produce"]
+  ]}
+};
+const rules = [
+  {key:"fish",name:"鮮魚卸",lead:2,time:"15:00",detail:"鮮度確保のため、2日前まで"},
+  {key:"meat",name:"精肉卸",lead:1,time:"12:00",detail:"納品前日の正午まで"},
+  {key:"produce",name:"青果卸",lead:1,time:"17:00",detail:"納品前日の夕方まで"},
+  {key:"dry",name:"米穀・乾物",lead:2,time:"17:00",detail:"在庫確認を含め、2日前まで"}
+];
+const pad = n => String(n).padStart(2,"0");
+const dateString = d => d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmt = (value,unit) => {
+  if(unit==="尾") return Math.ceil(value)+"尾";
+  const rounded = Math.ceil(value*100)/100;
+  return (rounded<1?rounded.toFixed(2):rounded.toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1"))+" kg";
+};
+function render(){
+  const people = Number($("people").value), buffer = Number($("buffer").value)/100;
+  const key = $("course").value, course = courses[key];
+  const event = new Date($("eventDate").value+"T12:00:00");
+  $("peopleValue").textContent = people+"名";
+  $("bufferValue").textContent = Math.round(buffer*100)+"%";
+  $("courseNote").textContent = course.note;
+  $("sumDate").textContent = Number.isNaN(event.getTime())?"未設定":(event.getMonth()+1)+"/"+event.getDate();
+  $("sumPeople").textContent = people+"名";
+  $("sumCourse").textContent = course.name;
+  $("ingredientRows").innerHTML = course.items.map(item=>{
+    const [name,menu,per,unit,vendor] = item;
+    const qty = people*per*(1+buffer);
+    return "<tr><td><strong>"+name+"</strong></td><td>"+menu+"</td><td class=\"qty\">"+fmt(qty,unit)+"</td><td><span class=\"tag\">"+vendor+"</span></td></tr>";
+  }).join("");
+  $("deadlines").innerHTML = rules.map(rule=>{
+    const relevant = course.items.some(item=>item[5]===rule.key);
+    if(!relevant) return "";
+    const due = new Date(event); due.setDate(due.getDate()-rule.lead);
+    const past = due.getTime()<new Date(new Date().toDateString()).getTime();
+    return "<div class=\"deadline\"><div class=\"kind\">"+rule.name+"</div><div><div class=\"when\">"+dateString(due)+"（"+["日","月","火","水","木","金","土"][due.getDay()]+"） "+rule.time+"</div><div class=\"rule\">"+rule.detail+"</div></div><div class=\"date\">"+(past?"期限超過":"発注目安")+"</div></div>";
+  }).join("");
+}
+const initial = new Date(); initial.setDate(initial.getDate()+7);
+$("eventDate").value = iso(initial);
+["eventDate","people","course","buffer"].forEach(id=>$(id).addEventListener("input",render));
+$("recalc").addEventListener("click",render);
+$("reset").addEventListener("click",()=>{
+  $("people").value=20;$("course").value="take";$("buffer").value=5;
+  $("eventDate").value=iso(initial);render();
+});
+render();
+</script>
+</body>
+</html>
